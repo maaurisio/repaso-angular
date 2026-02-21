@@ -1,0 +1,18 @@
+<p>Company Name: {{ company.name }}</p>
+<p>Company RUC: {{ company.ruc }}</p>
+<p>Company Address: {{ company.address }}</p>
+<div>
+    <h2>Branches and Products</h2>
+    <ul>
+        @for (product of company.branch; track product.name) {
+        <li>
+            <h3>{{ product.name }}</h3>
+            <ul>
+                @for (item of product.products; track item.name) {
+                <li>{{ item.name }} -{{item.category}} ${{ item.price }}</li>
+                }
+            </ul>
+        </li>
+        }
+    </ul>
+</div>
