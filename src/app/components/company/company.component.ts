@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CompanyService } from '../../services/company.service';
 import { Company } from '../../models/company.model';
+import { RouterLink, RouterOutlet } from "@angular/router";
 
 @Component({
   selector: 'app-company',
-  imports: [],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './company.component.html',
 })
 export class CompanyComponent implements OnInit {

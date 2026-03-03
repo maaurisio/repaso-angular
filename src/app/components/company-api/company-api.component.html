@@ -1,0 +1,172 @@
+<style>
+    /* Contenedor Principal */
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        color: #333;
+        background-color: #f8fafc;
+        border-radius: 12px;
+    }
+
+    /* Tarjeta de la Empresa */
+    .company-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid #4f46e5;
+        margin-bottom: 30px;
+    }
+
+    .company-card h1 {
+        margin: 0 0 10px 0;
+        color: #1e1b4b;
+        font-size: 2rem;
+    }
+
+    .company-info-row {
+        display: flex;
+        gap: 20px;
+        font-size: 0.95rem;
+        color: #64748b;
+    }
+
+    .info-tag {
+        background: #f1f5f9;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+    /* Grid de Sucursales */
+    .branches-title {
+        font-size: 1.5rem;
+        color: #1e293b;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .branch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .branch-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        transition: transform 0.2s ease;
+    }
+
+    .branch-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .branch-name {
+        background: #4f46e5;
+        color: white;
+        padding: 12px 20px;
+        margin: 0;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* Lista de Productos */
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    .product-table th {
+        text-align: left;
+        background: #f8fafc;
+        padding: 10px 20px;
+        color: #94a3b8;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+    }
+
+    .product-table td {
+        padding: 12px 20px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #059669;
+        text-align: right;
+    }
+
+    .category {
+        font-size: 0.8rem;
+        color: #6366f1;
+        background: #eef2ff;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+
+    /* Estado de carga */
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: #6366f1;
+        font-weight: bold;
+    }
+</style>
+
+@if (companyData()) {
+<div class="container">
+    <header class="company-card">
+        <h1>{{ companyData().name }}</h1>
+        <div class="company-info-row">
+            <span class="info-tag">🆔 RUC: {{ companyData().ruc }}</span>
+            <span class="info-tag">📍 {{ companyData().address }}</span>
+        </div>
+    </header>
+
+    <h2 class="branches-title">🏢 Sucursales Disponibles</h2>
+
+    <div class="branch-grid">
+        @for (branch of companyData().branch; track branch.name) {
+        <div class="branch-card">
+            <h3 class="branch-name">
+                <span>{{ branch.name }}</span>
+                <small>📦 {{ branch.products.length }} items</small>
+            </h3>
+
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th style="text-align: right;">Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (product of branch.products; track product.name) {
+                    <tr>
+                        <td><strong>{{ product.name }}</strong></td>
+                        <td><span class="category">{{ product.category }}</span></td>
+                        <td class="price">{{ product.price | currency }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+</div>
+} @else {
+<div class="loading">
+    <p>⏳ Cargando información de la plataforma...</p>
+</div>
+}

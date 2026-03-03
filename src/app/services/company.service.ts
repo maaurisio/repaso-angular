@@ -9,6 +9,7 @@ import { storeData } from '../data/store.data';
 export class CompanyService {
   //services trae la data
   private store: Company = storeData;
+  getPost: any;
 
   constructor() { }
 
